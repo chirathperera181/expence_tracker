@@ -3,15 +3,49 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-
+import {Transaction} from "@/types/transaction";
 
 
 export default function AddTransaction() {
 
+  const router = useRouter();
   const [title, setTitle] = useState("");
   const [amount, setAmount] = useState("");
-  const [type, setType] = useState("expense");
-  const router = useRouter();
+  const [type, setType] = useState<"income" | "expense">("expense");
+
+  function saveTransaction() {
+
+    //chech input validation
+    if(!title.trim() || Number(amount) <= 0) {
+      alert("Please fill with valid information.");
+      return;
+    }
+
+    //create a new transaction object
+    const newTransaction: Transaction = {
+      id: Date.now().toString(),
+      title: title.trim(),
+      amount: Number(amount),
+      type: type,
+    };
+
+    //get existing transactions from local storage
+    const existingData = localStorage.getItem("transactions");
+
+    const transactions: Transaction[] = existingData ? JSON.parse(existingData) : [];
+
+    //add the new transaction to the existing transactions
+    transactions.push(newTransaction);
+
+    //save the updated transactions back to local storage
+    localStorage.setItem("transactions", JSON.stringify(transactions));
+
+    //redirect to home page
+    router.push("/");
+
+
+  }
+
   return (
     <main className="min-h-screen bg-gray-100 p-6">
 
@@ -89,7 +123,7 @@ export default function AddTransaction() {
       {/* Save Button */}
       <button
         type="button"
-        onClick={() => { return router.push('/'); }}
+        onClick={saveTransaction}
         className="w-full bg-blue-600 text-white p-4 rounded-lg hover:bg-blue-700"
       >
         Save Transaction
