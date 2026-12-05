@@ -51,7 +51,8 @@ export default function AddTransaction() {
   
 
   return (
-    <main className="min-h-screen bg-gray-100 p-6">
+  <div className="min-h-screen bg-gray-100 px-4 py-8">
+  <main className="mx-auto max-w-md">
 
       <h1 className="text-3xl font-bold mb-6">
         Add New Transaction
@@ -128,11 +129,12 @@ export default function AddTransaction() {
       <button
         type="button"
         onClick={saveTransaction}
-        className="w-full bg-blue-600 text-white p-4 rounded-lg hover:bg-blue-700"
+        className="w-full rounded-lg bg-blue-600 px-4 py-3 text-white"
       >
         Save Transaction
       </button>
 
     </main>
+    </div>
   );
 }

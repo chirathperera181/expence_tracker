@@ -46,12 +46,16 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-gray-100 p-6">
+    <div className="min-h-screen bg-gray-100 px-4 py-8">
+    <main className="mx-auto max-w-3xl">
 
       {/* Header */}
       <h1 className="text-3xl font-bold mb-6">
         Expense Tracker
       </h1>
+
+    {/* Balance ,income and expenses section */}
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 mb-6">
 
       {/* Total Balance */}
       <div className="bg-blue-600 text-white p-6 rounded-xl mb-6">
@@ -63,7 +67,6 @@ export default function Home() {
       </div>
 
       {/* Income and Expenses */}
-      <div className="grid grid-cols-2 gap-4 mb-8">
 
         <div className="bg-white p-5 rounded-xl shadow">
           <p className="text-green-600">Income</p>
@@ -77,12 +80,13 @@ export default function Home() {
           <h2 className="text-xl font-bold">
             Rs. {expenses.toLocaleString("en-LK")}
           </h2>
-        </div>
 
       </div>
+    </div>
 
       {/* Recent Transactions */}
-      <h2 className="text-xl font-bold mb-4">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <h2 className="text-xl font-bold">
         Recent Transactions
       </h2>
 
@@ -120,6 +124,7 @@ export default function Home() {
         )}
 
       </div>
+      </div>
 
       {/* Add Transaction */}
       <Link href="/add_transaction">
@@ -129,5 +134,6 @@ export default function Home() {
       </Link>
 
     </main>
+  </div>
   );
 }
