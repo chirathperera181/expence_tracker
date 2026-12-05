@@ -29,6 +29,22 @@ export default function Home() {
   //calculate total balance
   const balance = income - expenses;
 
+
+  function deleteTransaction(id: string) {
+    //ask for confirmation
+    const confirmDelete = window.confirm("Are you sure you want to delete this transaction?");
+    if (!confirmDelete) {
+      return;
+    }
+
+    const updatedTransactions = transactions.filter((item) => item.id !== id);
+
+    setTransactions(updatedTransactions);
+    
+    //update local storage
+    localStorage.setItem("transactions", JSON.stringify(updatedTransactions));
+  }
+
   return (
     <main className="min-h-screen bg-gray-100 p-6">
 
@@ -80,15 +96,23 @@ export default function Home() {
                 <p className="font-semibold">{item.title}</p>
                 <p className="text-sm text-gray-500">{item.type}</p>
               </div>
-        <p className={
+        <div className="flex items-center gap-3">
+              <p className={
                 item.type === "income"
                   ? "text-green-600 font-semibold"
                   : "text-red-600 font-semibold"
-              }>
+              }
+              >
                 {item.type === "income" ? "+" : "-"}
                 {" "}Rs. {item.amount.toLocaleString("en-LK")}
               </p>
-
+              <button
+                onClick={() => deleteTransaction(item.id)}
+                className="text-red-600 hover:text-red-800"
+              >
+                Delete
+              </button>
+          </div>
             </div>
 
           ))
