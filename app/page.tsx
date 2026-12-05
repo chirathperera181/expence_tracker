@@ -94,7 +94,7 @@ export default function Home() {
             <div key={item.id} className="flex justify-between py-3 boder-b">
               <div>
                 <p className="font-semibold">{item.title}</p>
-                <p className="text-sm text-gray-500">{item.type}</p>
+                <p className="text-sm text-gray-500">{item.type}.{new Date(item.date).toLocaleDateString()}</p>
               </div>
         <div className="flex items-center gap-3">
               <p className={
