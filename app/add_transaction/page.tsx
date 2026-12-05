@@ -27,7 +27,9 @@ export default function AddTransaction() {
       title: title.trim(),
       amount: Number(amount),
       type: type,
+      date: new Date().toISOString().split("T")[0],
     };
+
 
     //get existing transactions from local storage
     const existingData = localStorage.getItem("transactions");
@@ -45,6 +47,8 @@ export default function AddTransaction() {
 
 
   }
+
+  
 
   return (
     <main className="min-h-screen bg-gray-100 p-6">

@@ -4,4 +4,5 @@ export type Transaction = {
   title: string;
   amount: number;
   type: "income" | "expense";
+  date: string;
 };
