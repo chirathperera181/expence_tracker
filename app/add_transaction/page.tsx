@@ -15,9 +15,10 @@ export default function AddTransaction() {
       <h1 className="text-3xl font-bold mb-6">
         Add New Transaction
       </h1>
+      <div className="grid grid-cols-2 gap-4 mb-5">
 
       {/* Transaction Title */}
-      <div className="mb-5">
+      <div>
         <label className="block mb-2 font-semibold">
           Transaction Title
         </label>
@@ -32,7 +33,7 @@ export default function AddTransaction() {
       </div>
 
       {/* Amount */}
-      <div className="mb-5">
+      <div>
         <label className="block mb-2 font-semibold">
           Amount (LKR)
         </label>
@@ -45,7 +46,7 @@ export default function AddTransaction() {
           className="w-full p-3 border rounded-lg"
         />
       </div>
-
+      </div>
       {/* Transaction Type */}
       <div className="mb-6">
 
