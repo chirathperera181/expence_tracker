@@ -2,13 +2,16 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+
+
 
 export default function AddTransaction() {
 
   const [title, setTitle] = useState("");
   const [amount, setAmount] = useState("");
   const [type, setType] = useState("expense");
-
+  const router = useRouter();
   return (
     <main className="min-h-screen bg-gray-100 p-6">
 
@@ -86,11 +89,7 @@ export default function AddTransaction() {
       {/* Save Button */}
       <button
         type="button"
-        onClick={() => {
-          alert(
-            `Title: ${title}\nAmount: ${amount}\nType: ${type}`
-          );
-        }}
+        onClick={() => { return router.push('/'); }}
         className="w-full bg-blue-600 text-white p-4 rounded-lg hover:bg-blue-700"
       >
         Save Transaction

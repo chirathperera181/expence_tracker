@@ -71,7 +71,9 @@ export default function Home() {
       </div>
 
       {/* Add Transaction Button */}
-      <button className="w-full bg-blue-600 text-white p-4 rounded-xl mt-6 hover:bg-blue-700">
+      <button className="w-full bg-blue-600 text-white p-4 rounded-xl mt-6 hover:bg-blue-700"
+        onClick={() => window.location.href = '/add_transaction'}
+      >
         + Add New Transaction
       </button>
 
