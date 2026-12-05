@@ -1,7 +1,34 @@
 
 "use client";
 
+import { useEffect,useState } from "react";
+import Link from "next/link";
+import { Transaction } from "@/types/transaction";
+
 export default function Home() {
+  const [transactions, setTransactions] = useState<Transaction[]>([]);
+
+  //Load transactions from local storage when the component mounts
+  useEffect(() => {
+    const data = localStorage.getItem("transactions");
+    if (data) {
+      setTransactions(JSON.parse(data));
+    }
+  }, []);
+
+  //calculate income
+  const income = transactions
+    .filter((item) => item.type === "income")
+    .reduce((total, item) => total + item.amount, 0);
+
+  //calculate expenses
+  const expenses = transactions
+    .filter((item) => item.type === "expense")
+    .reduce((total, item) => total + item.amount, 0);
+
+  //calculate total balance
+  const balance = income - expenses;
+
   return (
     <main className="min-h-screen bg-gray-100 p-6">
 
@@ -13,8 +40,9 @@ export default function Home() {
       {/* Total Balance */}
       <div className="bg-blue-600 text-white p-6 rounded-xl mb-6">
         <p className="text-sm">TOTAL BALANCE</p>
+        
         <h2 className="text-3xl font-bold">
-          Rs. 45,000.00
+          Rs. {balance.toLocaleString("en-LK")}
         </h2>
       </div>
 
@@ -24,14 +52,14 @@ export default function Home() {
         <div className="bg-white p-5 rounded-xl shadow">
           <p className="text-green-600">Income</p>
           <h2 className="text-xl font-bold">
-            Rs. 60,000
+            Rs. {income.toLocaleString("en-LK")}
           </h2>
         </div>
 
         <div className="bg-white p-5 rounded-xl shadow">
           <p className="text-red-600">Expenses</p>
           <h2 className="text-xl font-bold">
-            Rs. 15,000
+            Rs. {expenses.toLocaleString("en-LK")}
           </h2>
         </div>
 
@@ -43,39 +71,38 @@ export default function Home() {
       </h2>
 
       <div className="bg-white p-4 rounded-xl shadow">
+        {transactions.length === 0 ? (
+          <p className="text-gray-500 text-center">No transactions yet.</p>
+        ) : (
+          transactions.slice().reverse().map((item)=> (
+            <div key={item.id} className="flex justify-between py-3 boder-b">
+              <div>
+                <p className="font-semibold">{item.title}</p>
+                <p className="text-sm text-gray-500">{item.type}</p>
+              </div>
+        <p className={
+                item.type === "income"
+                  ? "text-green-600 font-semibold"
+                  : "text-red-600 font-semibold"
+              }>
+                {item.type === "income" ? "+" : "-"}
+                {" "}Rs. {item.amount.toLocaleString("en-LK")}
+              </p>
 
-        <div className="flex justify-between mb-4">
-          <div>
-            <p className="font-semibold">Food</p>
-            <p className="text-sm text-gray-500">Expense</p>
-          </div>
+            </div>
 
-          <p className="text-red-600 font-semibold">
-            - Rs. 2,000
-          </p>
-        </div>
+          ))
 
-        <hr className="mb-4" />
-
-        <div className="flex justify-between">
-          <div>
-            <p className="font-semibold">Salary</p>
-            <p className="text-sm text-gray-500">Income</p>
-          </div>
-
-          <p className="text-green-600 font-semibold">
-            + Rs. 60,000
-          </p>
-        </div>
+        )}
 
       </div>
 
-      {/* Add Transaction Button */}
-      <button className="w-full bg-blue-600 text-white p-4 rounded-xl mt-6 hover:bg-blue-700"
-        onClick={() => window.location.href = '/add_transaction'}
-      >
-        + Add New Transaction
-      </button>
+      {/* Add Transaction */}
+      <Link href="/add_transaction">
+        <button className="w-full bg-blue-600 text-white p-4 rounded-xl mt-6 hover:bg-blue-700">
+          + Add New Transaction
+        </button>
+      </Link>
 
     </main>
   );
