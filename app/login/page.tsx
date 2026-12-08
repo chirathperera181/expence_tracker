@@ -36,9 +36,9 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen bg-gray-100 flex items-center justify-center p-10">
-      
-      <form className="w-full max-w-md space-y-4 rounded-xl bg-white p-6 shadow" onSubmit={handleLogin}>
+    <main className="min-h-screen bg-gray-100 flex items-center justify-center ">
+      <div>
+      <form className="w-full max-w-md space-y-4 rounded-xl bg-white p-10 shadow" onSubmit={handleLogin}>
         <h1 className="text-2xl font-bold">Login</h1>
         <div>
             <label className="block mb-1">Email</label> 
@@ -62,9 +62,17 @@ export default function LoginPage() {
           type="submit" disabled={loading}>
           {loading ? "Logging in..." : "Login"}
         </button>
-
-      {message && <p className="text-sm text-red-500">{message}</p>}
+        {message && <p className="text-sm text-red-500">{message}</p>}
       </form>
+
+            <p className="text-center text-sm">
+             Don't have an account?{" "}
+                <a href="/signup" className="text-blue-600">
+                    Sign Up
+                </a>
+            </p>
+
+        </div>
     </main>
   );
 }
